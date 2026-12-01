@@ -159,6 +159,11 @@ h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
 @media(max-width:480px){[data-ui=playful] .wrap{padding:28px 20px}[data-ui=playful] #recent{padding:20px}[data-ui=playful] .stage{margin:-28px -20px 0;padding:28px 20px 24px}}
 .ctl .ic{fill:currentColor}
 #p-embed{flex:1 0 100%}#p-embed:empty{display:none}#p-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+#p-audio{display:flex;align-items:center;gap:12px;flex:1 0 100%;margin-top:12px}
+#p-play{width:40px;height:40px;padding:0;border-radius:50%}#p-play .ic{fill:currentColor}
+#p-play .i2,#p-play[data-on] .i1{display:none}#p-play[data-on] .i2{display:block}
+#p-audio .bar{flex:1;height:4px;overflow:hidden;background:var(--line);border-radius:2px}
+#p-bar{display:block;width:0;height:100%;background:var(--acc)}
 </style>
 </head>
 <body>
@@ -248,6 +253,7 @@ h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
         <div class="track">
           <div><b id="p-title"></b><span>Picked by the sender</span></div>
           <div id="p-embed"></div>
+          <div id="p-audio" class="hidden"><button id="p-play" type="button" aria-label="Play or pause"><svg class="ic i1" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="ic i2" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><div class="bar"><i id="p-bar"></i></div></div>
           <div id="p-fake" class="fake" aria-hidden="true"><div class="bar"></div><div class="ctl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></div></div>
           <a id="p-open2" class="btn pri" target="_blank" rel="noopener">Open in Spotify<svg class="ic"><use href="#i-out"/></svg></a>
         </div>
@@ -396,6 +402,18 @@ async function pick(t) {
 }
 
 /* Recipient page */
+async function previewPlay(title) {
+  try {
+    const d = await jsonp("https://itunes.apple.com/search?media=music&entity=song&limit=1&country=ID&term=" + encodeURIComponent(title));
+    const url = d.results[0] && d.results[0].previewUrl; if (!url) return;
+    const a = new Audio(url), b = $("p-play"), bar = $("p-bar"); a.preload = "none";
+    b.onclick = () => a.paused ? a.play() : a.pause();
+    a.onplay = () => { b.dataset.on = "1"; };
+    a.onpause = a.onended = () => { delete b.dataset.on; };
+    a.ontimeupdate = () => { bar.style.width = (a.currentTime / a.duration * 100 || 0) + "%"; };
+    $("p-fake").classList.add("hidden"); $("p-audio").classList.remove("hidden");
+  } catch (err) {}
+}
 async function loadFromHash(s) {
   const { data, error } = await db.rpc("get_song", { p_slug: s });
   if (error || !data || !data.length) { say("Song not found", true); return; }
@@ -410,7 +428,7 @@ async function loadFromHash(s) {
     fr.src = "https://open.spotify.com/embed/track/" + tid; fr.title = "Spotify player"; fr.loading = "lazy";
     fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     $("p-embed").append(fr); $("p-fake").classList.add("hidden");
-  }
+  } else previewPlay(r.song_title);
   $("left").classList.add("hidden"); $("right").classList.remove("hidden");
   $("p-new").onclick = goHome;
   $("right").classList.add("sealed"); $("seal").classList.remove("hidden");
