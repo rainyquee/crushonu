@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Send the Song</title>
+<title>Crush on U</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-<script>try{document.documentElement.dataset.ui=localStorage.getItem("sts-ui")==="tenang"?"tenang":"playful"}catch(e){document.documentElement.dataset.ui="playful"}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fngtdbxuwledjrtcvzcv.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Courier+Prime:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Courier+Prime:wght@400;700&display=swap"></noscript>
+<script>try{document.documentElement.dataset.ui=localStorage.getItem("sts-ui")==="calm"?"calm":"playful"}catch(e){document.documentElement.dataset.ui="playful"}</script>
 <style>
-/* Unslop pass: skala 4px, satu ramp netral hangat, satu aksen, tanpa gerak berulang. Teknik: unslop oleh Damir Sokolovsky (@heydamir), CC BY 4.0 */
-:root{--bg:#f4f0ea;--surf:#fbf9f6;--ink:#2a2420;--ink2:#5c5249;--mut:#756a61;--line:rgba(42,36,32,.12);--acc:#a8374f;--paper:#f6efe3;--pink:#efd5da;--ease:cubic-bezier(.2,0,0,1)}
+/* Unslop pass: 4px scale, one warm neutral ramp, one accent, no looping motion. Technique: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 */
+:root{--w:640px;--bg:#f4f0ea;--surf:#fbf9f6;--ink:#2a2420;--ink2:#5c5249;--mut:#756a61;--line:rgba(42,36,32,.12);--acc:#a8374f;--paper:#f6efe3;--pink:#efd5da;--ease:cubic-bezier(.2,0,0,1)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px 'DM Sans',system-ui,sans-serif}
+body{margin:0;padding-bottom:48px;background:var(--bg);color:var(--ink);font:400 16px/24px 'DM Sans',system-ui,sans-serif}
 .hidden{display:none!important}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button,.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font-family:inherit;font-size:14px;font-weight:500;line-height:20px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
@@ -22,7 +27,7 @@ button:disabled{opacity:.5;cursor:wait}
 .pri{background:var(--acc);border-color:var(--acc);color:#fff}.pri:hover{background:#8f2e43}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.top{display:flex;align-items:center;gap:8px;height:56px;padding:0 max(24px,calc((100% - 640px)/2));border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px;height:56px;padding:0 max(24px,calc((100% - var(--w))/2));border-bottom:1px solid var(--line)}
 .logo{flex:none;width:36px;height:36px;padding:0;border-radius:50%;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
 .tabs{flex:1;display:flex;gap:4px}
 .tabs button{white-space:nowrap;height:36px;border-color:transparent;background:transparent;color:var(--ink2)}
@@ -32,7 +37,7 @@ button:disabled{opacity:.5;cursor:wait}
 #menu{position:absolute;right:0;top:44px;min-width:192px;padding:4px;display:grid;z-index:10;background:var(--surf);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(42,36,32,.08)}
 #menu a{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--ink);text-decoration:none}#menu a:hover{background:var(--bg)}
 
-.wrap{max-width:640px;margin:0 auto;padding:32px 24px 0}
+.wrap{max-width:var(--w);margin:0 auto;padding:32px 24px 0}
 h1{margin:0 0 4px;font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.01em}
 .sub{margin:0 0 24px;color:var(--ink2)}
 .stitch{margin:0 0 24px;border:0;border-top:1px dashed rgba(42,36,32,.28)}
@@ -46,21 +51,19 @@ textarea{height:auto;min-height:160px;padding:12px;resize:vertical}
 input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
 input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:520px){.row{grid-template-columns:1fr}}
-.seg{display:flex;gap:16px}.seg label,.chk{display:flex;align-items:center;gap:8px;font-weight:400}
+.seg{display:flex;gap:16px}.seg label{display:flex;align-items:center;gap:8px;font-weight:400}
 .hint,.meta{font-size:14px;line-height:20px;font-weight:400;color:var(--mut)}.err{color:#a3283a}
 .results{display:grid;gap:4px}
 .res{display:flex;justify-content:flex-start;gap:12px;width:100%;height:auto;padding:8px;text-align:left;font-weight:400}
 .res img{width:40px;height:40px;border-radius:4px;object-fit:cover}.res b{display:block;font-weight:500}
 .nav,.actions{display:flex;flex-wrap:wrap;gap:8px}
-.sect{margin-top:48px}.sect h2{margin:0 0 8px;font-size:20px;line-height:28px;font-weight:600}
 .items{display:grid}
 .item{padding:12px 0;border-top:1px solid var(--line)}
 .item a{font-weight:500;color:var(--ink);text-decoration:none;transition:color .15s var(--ease)}.item a:hover{color:var(--acc)}
 .sform{display:grid;gap:16px;margin-bottom:24px}
 .tn{font-variant-numeric:tabular-nums}
-.link{width:100%}
 
-/* Momen: kartu pos dan piringan, hanya di halaman penerima */
+/* Moment: postcard and vinyl, recipient page only */
 .stage{padding:32px 24px 24px;background:var(--pink);border-radius:12px}
 .seal{display:grid;place-items:center;align-content:center;gap:8px;width:100%;min-height:280px;height:auto;border:0;background:transparent;font-size:20px;line-height:28px;font-weight:600}
 .seal:hover{background:transparent}.seal .ic{width:40px;height:40px;stroke-width:1.25}.seal small{font-size:14px;font-weight:400;color:var(--ink2)}
@@ -82,14 +85,14 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 @keyframes rise{from{opacity:0;transform:translateY(-16px) rotate(-3deg)}}
 @keyframes slide{from{opacity:0;transform:translateX(-48px) rotate(-12deg)}}
 .after{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.sw{height:36px;padding:0 12px;white-space:nowrap}@media(max-width:380px){.sw{padding:0 8px}.tabs button{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.strip{display:none!important}}
+.sw{height:36px;padding:0 12px;white-space:nowrap}@media(max-width:480px){.top{gap:4px;padding:0 16px}.tabs button,.sw{padding:0 8px}.tabs button{font-size:13px}}
 
 .strip,.star,.flower,.px,.fake{display:none}
 .petal{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:fall 3.6s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(420deg)}}
-/* Skin Playful: scrapbook. Tampilan Tenang adalah aturan dasar di atas. */
-[data-ui=playful]{--bg:#cfc6b4;--surf:#fffaf0;--ink:#3b2f33;--ink2:#6e5a5f;--mut:#7a6a68;--line:#d8cfba;--paper:#f5eee0;--pink:#f2b9c6;--hl:#ffb3c6;--cream:#efe8da}
+/* Playful skin: scrapbook. The Calm look is the base rules above. */
+[data-ui=playful]{--w:720px;--bg:#cfc6b4;--surf:#fffaf0;--ink:#3b2f33;--ink2:#6e5a5f;--mut:#6b5b59;--line:#d8cfba;--paper:#f5eee0;--pink:#f2b9c6;--hl:#ffb3c6;--cream:#efe8da}
 [data-ui=playful] body{font:400 15px/1.7 'Courier Prime',monospace}
 [data-ui=playful] button,[data-ui=playful] .btn{font-family:'Courier Prime',monospace;font-weight:700;border:1.5px solid var(--ink);border-radius:2px;background:var(--surf);box-shadow:3px 3px 0 var(--ink)}
 [data-ui=playful] button:hover,[data-ui=playful] .btn:hover{background:var(--surf);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
@@ -103,19 +106,17 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 [data-ui=playful] #menu{border:1.5px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink)}
 [data-ui=playful] #menu a:hover{background:var(--hl)}
 [data-ui=playful] .strip{display:block;overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--hl);font-size:13px;line-height:20px;padding:2px 0}
-[data-ui=playful] .strip span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
+[data-ui=playful] .strip span{display:inline-block;padding-left:100%;will-change:transform;animation:mq 28s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 [data-ui=playful] .wrap{position:relative;overflow:hidden;max-width:720px;margin:24px auto 0;padding:36px 32px;background:var(--cream) radial-gradient(rgba(120,90,60,.06) 1px,transparent 1px) 0 0/5px 5px;box-shadow:0 18px 40px rgba(60,40,30,.2)}
-[data-ui=playful] #recent{padding-bottom:36px!important;margin-bottom:24px}
 [data-ui=playful] h1{font:italic 700 clamp(2.4rem,7vw,3.4rem)/1.1 'Playfair Display',serif;color:#f6d3dc;-webkit-text-stroke:1.3px var(--ink);letter-spacing:0}
 [data-ui=playful] .star{display:inline-block;font-style:normal;font-size:.6em;vertical-align:.25em;color:var(--ink);-webkit-text-stroke:0;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{transform:rotate(180deg) scale(1.2)}}
 [data-ui=playful] .stitch{border-top:3px double var(--ink)}
 [data-ui=playful] .step-t{display:inline-block;justify-self:start;padding:0 8px;background:var(--hl);font:700 1rem/1.7 'Courier Prime',monospace}
-[data-ui=playful] .sect h2{font:italic 700 1.6rem/2.2rem 'Playfair Display',serif}
 [data-ui=playful] #compose{position:relative;padding:20px 18px;background-color:rgba(255,255,255,.35);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line)}
 [data-ui=playful] #compose::before{content:"";position:absolute;top:-10px;right:22px;width:86px;height:24px;background:#d9c4a0;opacity:.85;transform:rotate(5deg)}
-[data-ui=playful] label{font-weight:700}[data-ui=playful] .seg label,[data-ui=playful] .chk{font-weight:400}
+[data-ui=playful] label{font-weight:700}[data-ui=playful] .seg label{font-weight:400}
 [data-ui=playful] input:not([type=radio]):not([type=checkbox]),[data-ui=playful] textarea{font-family:'Courier Prime',monospace;border:1.5px solid var(--ink);border-radius:2px}
 [data-ui=playful] .res{box-shadow:none;border:1px solid var(--line);font-weight:400}
 [data-ui=playful] .items{display:flex;flex-wrap:wrap;gap:12px}
@@ -128,7 +129,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
 [data-ui=playful] .post{background:var(--paper) repeating-linear-gradient(transparent 0 25px,rgba(120,90,70,.15) 25px 26px);border:1px solid #cfc2a6;border-radius:0;transform:rotate(-1.2deg)}
 [data-ui=playful] .post::before{display:none}
-[data-ui=playful] .lbl{margin-bottom:12px;font:italic 600 1.5rem/2rem 'Playfair Display',serif;color:#d98aa0}
+[data-ui=playful] .lbl{margin-bottom:12px;font:italic 600 1.5rem/2rem 'Playfair Display',serif;color:#b4566f}
 [data-ui=playful] .stamp{top:12px;right:14px;width:56px;height:68px;background:#cdb6d6;border:3px dotted var(--paper);outline:1px solid #a58bb3;color:#fff;font:700 .8rem 'Playfair Display',serif;transform:rotate(4deg)}
 [data-ui=playful] .stamp::before{content:"";position:absolute;left:-30px;top:6px;width:54px;height:54px;border:2px solid rgba(80,60,100,.45);border-radius:50%}
 [data-ui=playful] .stamp .ic{display:none}[data-ui=playful] .px{display:block}
@@ -140,6 +141,24 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 [data-ui=playful] .fake .bar{position:relative;height:3px;margin:8px 0;background:#c4aaa0}.fake .bar::after{content:"";position:absolute;left:0;top:-2px;width:38%;height:7px;border-radius:4px;background:#8a6f6a}
 [data-ui=playful] .fake .ctl{display:flex;justify-content:center;gap:16px;color:#6e5a5f}
 [data-ui=playful] .track>a{margin-top:12px;background:#1ed760;color:#10201a}
+#recent{padding-top:40px;padding-bottom:0}
+#recent h2{margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600}
+.ticker{padding:4px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
+.lane{display:flex;width:max-content;will-change:transform;animation:lane var(--dur,48s) linear infinite}.lane:hover{animation-play-state:paused}
+.half{display:flex;gap:12px;padding-right:12px}
+.ticker .item{flex:none;width:240px;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-radius:12px}
+.ticker .item a,.ticker .meta{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes lane{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker{overflow-x:auto}}
+[data-ui=playful] #recent{padding:24px 32px 28px}
+[data-ui=playful] #recent h2{font:italic 700 1.6rem/2.2rem 'Playfair Display',serif}
+[data-ui=playful] .ticker .item{width:220px;border-radius:2px;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
+[data-ui=playful] h1{position:relative;z-index:1}[data-ui=playful] .f2{left:-40px;top:-44px}
+h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
+[data-ui=playful] .msg{line-height:26px}
+@media(max-width:480px){[data-ui=playful] .wrap{padding:28px 20px}[data-ui=playful] #recent{padding:20px}[data-ui=playful] .stage{margin:-28px -20px 0;padding:28px 20px 24px}}
+.ctl .ic{fill:currentColor}
+#p-embed{flex:1 0 100%}#p-embed:empty{display:none}#p-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
 </style>
 </head>
 <body>
@@ -152,142 +171,134 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 </defs></svg>
 
 <header class="top">
-  <!-- Simpan logo.png di folder yang sama; sebelum ada, tampil ikon musik -->
-  <button id="home" class="logo" type="button" aria-label="Ke beranda"><img src="logo.png" alt="" onerror="this.outerHTML='<svg class=&quot;ic&quot;><use href=&quot;#i-music&quot;/></svg>'"></button>
-  <nav class="tabs"><button id="t-send" type="button">Kirim lagu</button><button id="t-inbox" type="button">Untukmu</button></nav>
-  <button id="ui-switch" class="sw" type="button" aria-label="Ganti tampilan">Playful</button>
+  <!-- Put logo.png in the same folder; until then a music icon shows -->
+  <button id="home" class="logo" type="button" aria-label="Home"><img src="logo.png" alt="" onerror="this.outerHTML='<svg class=&quot;ic&quot;><use href=&quot;#i-music&quot;/></svg>'"></button>
+  <nav class="tabs"><button id="t-send" type="button">Send a song</button><button id="t-inbox" type="button">For you</button></nav>
+  <button id="ui-switch" class="sw" type="button" aria-label="Switch design">Playful</button>
   <div class="menu">
     <button id="dots" type="button" aria-label="Menu" aria-expanded="false"><svg class="ic"><use href="#i-dots"/></svg></button>
     <div id="menu" class="hidden">
-      <a href="https://raihanilham.pages.dev" target="_blank" rel="noopener">Profil pengirim</a>
+      <a href="https://raihanilham.pages.dev" target="_blank" rel="noopener">Sender’s profile</a>
       <a href="https://saweria.co/rainyquee" target="_blank" rel="noopener">Support me</a>
       <a href="https://secraito.pages.dev" target="_blank" rel="noopener">Secraito</a>
     </div>
   </div>
 </header>
-<div class="strip" aria-hidden="true"><span>♪ kirim lagu untuk seseorang ✦ pilih lagunya, tulis pesannya, bagikan tautannya ✦ ♪</span></div>
+<div class="strip" aria-hidden="true"><span>♪ send a song to someone ✦ pick the song, write your message, send it ✦ ♪</span></div>
 
 <main class="wrap" id="spread">
   <section id="left">
     <svg class="flower f2" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg><svg class="flower f1" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>
-    <h1>Send <i class="star" aria-hidden="true">✦</i>the Song</h1>
-    <p class="sub">Kirim lagu dan pesan untuk seseorang lewat satu tautan</p>
+    <h1>Crush <i class="star" aria-hidden="true">✦</i>on U</h1>
     <hr class="stitch">
     <div id="compose">
       <div class="steps" aria-hidden="true"><i class="dot on"></i><i class="dot"></i><i class="dot"></i></div>
       <form id="f">
         <div class="step">
-          <h2 class="step-t">Untuk siapa</h2>
-          <div class="seg" role="group" aria-label="Jenis penerima">
-            <label><input type="radio" name="to_type" value="name" checked> Nama panjang</label>
-            <label><input type="radio" name="to_type" value="twitter"> Username Twitter</label>
+          <h2 class="step-t">Who is it for</h2>
+          <div class="seg" role="group" aria-label="Recipient type">
+            <label><input type="radio" name="to_type" value="name" checked> Full name</label>
+            <label><input type="radio" name="to_type" value="twitter"> Twitter username</label>
           </div>
           <div class="row">
-            <label>Untuk<input name="to_name" required maxlength="40" placeholder="Nama panjang penerima" autocomplete="off"></label>
-            <label>Dari<input name="from_name" maxlength="40" placeholder="Namamu (opsional)"></label>
+            <label>To<input name="to_name" required maxlength="40" placeholder="Recipient’s full name" autocomplete="off"></label>
+            <label>From<input name="from_name" maxlength="40" placeholder="Your name (optional)"></label>
           </div>
-          <label id="l-hint">Pembeda (opsional)<input name="to_hint" maxlength="60" placeholder="mis. SMAN 1 Bandung 2023"><span class="hint">Nama bisa kembar. Tambahkan sekolah, kampus, kota, atau ciri lain agar tidak tertukar.</span></label>
+          <label id="l-hint">Distinguisher (optional)<input name="to_hint" maxlength="60" placeholder="e.g. Westview High 2023"><span class="hint">Names can match. Add a school, campus, city, or another detail so they don’t get mixed up.</span></label>
         </div>
         <div class="step hidden">
-          <h2 class="step-t">Lagunya</h2>
-          <label>Cari lagu<input id="q" type="search" autocomplete="off" placeholder="Judul atau artis"></label>
+          <h2 class="step-t">The song</h2>
+          <label>Search for a song<input id="q" type="search" autocomplete="off" placeholder="Title or artist"></label>
           <div id="results" class="results"></div>
           <div class="meta" id="pick-status" role="status"></div>
           <div class="row">
-            <label>Judul lagu<input name="song_title" required maxlength="100" placeholder="Judul - Artis"></label>
-            <label>Tautan Spotify<input name="song_url" type="url" required placeholder="Terisi setelah memilih lagu"></label>
+            <label>Song title<input name="song_title" required maxlength="100" placeholder="Title - Artist"></label>
+            <label>Spotify link<input name="song_url" type="url" required placeholder="Filled in after you pick a song"></label>
           </div>
         </div>
         <div class="step hidden">
-          <h2 class="step-t">Pesanmu</h2>
-          <label>Pesan<textarea name="message" required maxlength="10000" placeholder="Kenapa lagu ini untuknya? Tulis sepanjang yang kamu mau."></textarea><span class="hint tn" id="count">0 / 10.000 karakter</span></label>
-          <label class="chk"><input type="checkbox" name="is_public" checked> Tampilkan di daftar publik dan pencarian</label>
+          <h2 class="step-t">Your message</h2>
+          <label>Message<textarea name="message" required maxlength="10000" placeholder="Why this song for them? Write as much as you like."></textarea><span class="hint tn" id="count">0 / 10,000 characters</span></label>
+          <p class="hint">Your song will appear in the public list and in search.</p>
         </div>
-        <div class="nav"><button id="prev" class="hidden" type="button">Kembali</button><button id="next" class="pri" type="button">Lanjut</button><button id="send" class="pri hidden" type="submit">Kirim lagu</button></div>
+        <div class="nav"><button id="prev" class="hidden" type="button">Back</button><button id="next" class="pri" type="button">Next</button><button id="send" class="pri hidden" type="submit">Send song</button></div>
         <div class="meta" id="toast" role="status"></div>
       </form>
     </div>
     <div id="done" class="hidden">
-      <h2 class="step-t">Terkirim</h2>
-      <p class="sub" style="margin-top:8px">Bagikan tautan ini ke penerima. Dia akan melihat kartu pos dan lagunya.</p>
-      <input id="d-link" class="link" readonly aria-label="Tautan lagu" style="margin-bottom:16px">
-      <div class="actions">
-        <a id="s-wa" class="btn" target="_blank" rel="noopener">WhatsApp</a>
-        <a id="s-x" class="btn" target="_blank" rel="noopener">X</a>
-        <button id="p-copy" type="button">Salin tautan</button>
-        <button id="d-new" type="button">Kirim lagu lain</button>
-      </div>
+      <h2 class="step-t">Sent</h2>
+      <p class="sub" style="margin-top:8px">Your song is on its way. They can find it under “For you” by searching their full name or Twitter username.</p>
+      <div class="actions"><button id="d-new" type="button">Send another song</button></div>
     </div>
   </section>
 
   <section id="right" class="hidden" aria-live="polite">
     <div class="stage">
       <svg class="flower f3" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl"/></svg>
-      <button id="seal" class="seal hidden" type="button"><svg class="ic"><use href="#i-mail"/></svg>Ada lagu untukmu<small>Ketuk untuk membuka</small></button>
+      <button id="seal" class="seal hidden" type="button"><svg class="ic"><use href="#i-mail"/></svg>A song for you<small>Tap to open</small></button>
       <div class="reveal">
         <article class="post">
           <div class="stamp" aria-hidden="true"><svg class="ic"><use href="#i-music"/></svg><span class="px">15¢</span></div>
-          <p class="lbl">Kartu pos</p>
-          <p class="to" id="p-meta">Untuk seseorang</p>
+          <p class="lbl">Postcard</p>
+          <p class="to" id="p-meta">To someone</p>
           <p class="msg" id="p-msg"></p>
           <p class="from" id="p-from"></p>
         </article>
         <div class="polaroid" aria-hidden="true"><div class="disc"></div></div>
         <div class="track">
-          <div><b id="p-title"></b><span>Lagu pilihan pengirim</span></div>
-          <div class="fake" aria-hidden="true"><div class="bar"></div><div class="ctl"><span>⏮</span><span>⏸</span><span>⏭</span></div></div>
-          <a id="p-open2" class="btn pri" target="_blank" rel="noopener">Buka di Spotify<svg class="ic"><use href="#i-out"/></svg></a>
+          <div><b id="p-title"></b><span>Picked by the sender</span></div>
+          <div id="p-embed"></div>
+          <div id="p-fake" class="fake" aria-hidden="true"><div class="bar"></div><div class="ctl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></div></div>
+          <a id="p-open2" class="btn pri" target="_blank" rel="noopener">Open in Spotify<svg class="ic"><use href="#i-out"/></svg></a>
         </div>
       </div>
     </div>
-    <div class="after"><a class="btn" href="#inbox">Lagu lain untukmu</a><button id="p-new" type="button">Kirim lagu lain</button></div>
+    <div class="after"><a class="btn" href="#inbox">More songs for you</a><button id="p-new" type="button">Send another song</button></div>
   </section>
 </main>
+<section class="wrap" id="recent">
+  <h2>Recently sent</h2>
+  <div class="ticker"><div id="wall"><p class="meta">Loading</p></div></div>
+</section>
 
 <section class="wrap sect hidden" id="inbox" style="margin-top:0">
-  <h1>Untukmu</h1>
-  <p class="sub">Cari lagu yang dikirim untukmu</p>
+  <h1>For you</h1>
+  <p class="sub">Find the songs sent to you</p>
   <hr class="stitch">
   <form id="sf" class="sform">
-    <div class="seg" role="group" aria-label="Cari berdasarkan">
-      <label><input type="radio" name="s_mode" value="name" checked> Nama panjang</label>
-      <label><input type="radio" name="s_mode" value="twitter"> Username Twitter</label>
+    <div class="seg" role="group" aria-label="Search by">
+      <label><input type="radio" name="s_mode" value="name" checked> Full name</label>
+      <label><input type="radio" name="s_mode" value="twitter"> Twitter username</label>
     </div>
-    <input id="sq" required maxlength="40" placeholder="Nama panjang">
-    <input id="sh" maxlength="60" placeholder="Pembeda: sekolah, kampus, kota (opsional)">
-    <div><button class="pri" type="submit">Cari</button></div>
+    <input id="sq" required maxlength="40" placeholder="Full name">
+    <input id="sh" maxlength="60" placeholder="Distinguisher: school, campus, city (optional)">
+    <div><button class="pri" type="submit">Search</button></div>
   </form>
   <div id="sres" class="items" aria-live="polite"></div>
-  <p class="meta">Hanya lagu yang diset publik yang muncul di sini. Lagu privat hanya bisa dibuka lewat tautannya.</p>
+  <p class="meta">Songs show up here when you search the recipient’s full name or Twitter username.</p>
 </section>
 
-<section class="wrap sect" id="recent" style="padding-bottom:64px">
-  <h2>Terkirim baru-baru ini</h2>
-  <div id="wall" class="items"><p class="meta">Memuat</p></div>
-</section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
+<script type="module">
 const db = supabase.createClient("https://fngtdbxuwledjrtcvzcv.supabase.co", "sb_publishable_llknsW5JHPeVSSPIu8RXbg_IvmTj9xg");
 const $ = id => document.getElementById(id), f = $("f"), toast = $("toast"), steps = [...f.querySelectorAll(".step")];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-const linkFor = s => location.href.split("#")[0] + "#" + s;
 const safeUrl = u => /^https?:\/\//i.test(u) ? u : "#";
 const who = r => r.to_type === "twitter" ? "@" + r.to_name : r.to_name + (r.to_hint ? " (" + r.to_hint + ")" : "");
 const COLS = "slug,to_type,to_name,to_hint,from_name,song_title,created_at";
-const card = r => '<div class="item"><a href="#' + esc(r.slug) + '">' + esc(r.song_title) + '</a><div class="meta">untuk ' + esc(who(r)) + (r.from_name ? " dari " + esc(r.from_name) : "") + "</div></div>";
+const card = r => '<div class="item"><a href="#' + esc(r.slug) + '">' + esc(r.song_title) + '</a><div class="meta">for ' + esc(who(r)) + (r.from_name ? " from " + esc(r.from_name) : "") + "</div></div>";
 const likeEsc = s => s.replace(/[\\%_]/g, "\\$&");
 const say = (m, bad) => { toast.className = "meta" + (bad ? " err" : ""); toast.textContent = m; };
 const goHome = () => { history.replaceState(null, "", location.pathname); location.reload(); };
 
-/* Navigasi dan menu */
+/* Navigation and menu */
 $("home").onclick = $("t-send").onclick = goHome;
 const ui = () => document.documentElement.dataset.ui;
-$("ui-switch").textContent = ui() === "playful" ? "Tenang" : "Playful";
+$("ui-switch").textContent = ui() === "playful" ? "Calm" : "Playful";
 $("ui-switch").onclick = () => {
-  const u = ui() === "playful" ? "tenang" : "playful";
-  document.documentElement.dataset.ui = u; $("ui-switch").textContent = u === "playful" ? "Tenang" : "Playful";
+  const u = ui() === "playful" ? "calm" : "playful";
+  document.documentElement.dataset.ui = u; $("ui-switch").textContent = u === "playful" ? "Calm" : "Playful";
   try { localStorage.setItem("sts-ui", u); } catch (e) {}
 };
 $("t-inbox").onclick = () => { location.hash = "inbox"; };
@@ -295,7 +306,7 @@ $("dots").onclick = e => { e.stopPropagation(); const h = $("menu").classList.to
 document.addEventListener("click", () => { $("menu").classList.add("hidden"); $("dots").setAttribute("aria-expanded", "false"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("menu").classList.add("hidden"); });
 
-/* Form tiga langkah */
+/* Three-step form */
 let step = 0;
 function go(n) {
   step = n;
@@ -307,30 +318,26 @@ $("next").onclick = () => { if ([...steps[step].querySelectorAll("input,textarea
 $("prev").onclick = () => go(step - 1);
 function syncType() {
   const tw = f.to_type.value === "twitter";
-  f.to_name.placeholder = tw ? "username (tanpa @ juga boleh)" : "Nama panjang penerima";
+  f.to_name.placeholder = tw ? "username (with or without @)" : "Recipient’s full name";
   f.to_name.maxLength = tw ? 16 : 40; $("l-hint").classList.toggle("hidden", tw);
 }
-const count = () => { $("count").textContent = f.message.value.length.toLocaleString("id-ID") + " / 10.000 karakter"; };
-f.addEventListener("input", count);
+const count = () => { $("count").textContent = f.message.value.length.toLocaleString("en-US") + " / 10,000 characters"; };
+f.message.addEventListener("input", count);
 f.addEventListener("change", e => { if (e.target.name === "to_type") syncType(); });
 
 function petals() {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const els = [];
   for (let i = 0; i < 22; i++) {
     const p = document.createElement("i");
     p.className = "petal"; p.textContent = "\u{1F338}";
     p.style.cssText = "left:" + Math.random() * 100 + "vw;animation-delay:" + Math.random() * 1.2 + "s;font-size:" + (14 + Math.random() * 16) + "px";
-    document.body.append(p); setTimeout(() => p.remove(), 5200);
+    els.push(p);
   }
+  document.body.append(...els); setTimeout(() => els.forEach(p => p.remove()), 5200);
 }
-function showDone(row) {
-  const url = linkFor(row.slug), txt = "Ada lagu untukmu: ";
-  $("d-link").value = url;
-  $("s-wa").href = "https://wa.me/?text=" + encodeURIComponent(txt + url);
-  $("s-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(url);
-  $("p-copy").onclick = async () => { await navigator.clipboard.writeText(url); $("p-copy").textContent = "Tersalin"; };
-  $("d-new").onclick = goHome;
-  $("compose").classList.add("hidden"); $("done").classList.remove("hidden");
+function showDone() {
+  $("compose").classList.add("hidden"); $("done").classList.remove("hidden"); $("d-new").onclick = goHome;
   if (ui() === "playful") petals();
 }
 f.addEventListener("submit", async e => {
@@ -340,19 +347,18 @@ f.addEventListener("submit", async e => {
   let name = d.to_name.trim();
   if (tw) {
     name = name.replace(/^@/, "").toLowerCase();
-    if (!/^\w{1,15}$/.test(name)) { go(0); say("Username hanya huruf, angka, dan _ (maks. 15)", true); return; }
+    if (!/^\w{1,15}$/.test(name)) { go(0); say("Usernames can only use letters, numbers and _ (max 15)", true); return; }
   }
   const row = { slug: slug(), to_type: d.to_type, to_name: name, to_hint: tw ? null : ((d.to_hint || "").trim() || null),
-    from_name: d.from_name.trim() || null, message: d.message.trim(), song_title: d.song_title.trim(), song_url: d.song_url.trim(), is_public: !!d.is_public };
-  $("send").disabled = true; say("Mengirim");
+    from_name: d.from_name.trim() || null, message: d.message.trim(), song_title: d.song_title.trim(), song_url: d.song_url.trim(), is_public: true };
+  $("send").disabled = true; say("Sending");
   const { error } = await db.from("songs").insert(row);
   $("send").disabled = false;
-  if (error) { say("Gagal mengirim: " + error.message, true); return; }
-  history.replaceState(null, "", "#" + row.slug);
+  if (error) { say("Couldn’t send: " + error.message, true); return; }
   showDone(row); f.reset(); syncType(); go(0); count();
 });
 
-/* Cari lagu (iTunes), lalu tautan Spotify (Odesli) */
+/* Song search (iTunes), then the Spotify link (Odesli) */
 const jsonp = url => new Promise((res, rej) => {
   const cb = "cb" + Date.now(), el = document.createElement("script"), done = () => { delete window[cb]; el.remove(); };
   window[cb] = d => { res(d); done(); }; el.onerror = () => { rej(); done(); };
@@ -375,29 +381,36 @@ async function searchSong(q) {
       n.textContent = t.trackName; box.append(n, t.artistName); b.append(img, box); b.onclick = () => pick(t);
       return b;
     }));
-  } catch (err) { $("pick-status").textContent = "Pencarian gagal, isi judul dan tautan secara manual"; }
+  } catch (err) { $("pick-status").textContent = "Search failed, enter the title and link manually"; }
 }
 async function pick(t) {
   seq++; f.song_title.value = t.trackName + " - " + t.artistName;
-  $("results").replaceChildren(); $("q").value = ""; $("pick-status").textContent = "Mencari tautan Spotify";
+  $("results").replaceChildren(); $("q").value = ""; $("pick-status").textContent = "Looking for the Spotify link";
   let sp = null;
   try {
     const j = await (await fetch("https://api.song.link/v1-alpha.1/links?userCountry=ID&url=" + encodeURIComponent(t.trackViewUrl))).json();
     sp = j.linksByPlatform && j.linksByPlatform.spotify && j.linksByPlatform.spotify.url;
   } catch (err) {}
   f.song_url.value = sp || "https://open.spotify.com/search/" + encodeURIComponent(t.trackName + " " + t.artistName);
-  $("pick-status").textContent = sp ? "Tautan langsung ke lagu di Spotify ditemukan" : "Tautan langsung tidak ditemukan, penerima dibawa ke hasil pencarian Spotify";
+  $("pick-status").textContent = sp ? "Found the direct Spotify link" : "No direct link found, the recipient will land on Spotify search results";
 }
 
-/* Halaman penerima */
+/* Recipient page */
 async function loadFromHash(s) {
   const { data, error } = await db.rpc("get_song", { p_slug: s });
-  if (error || !data || !data.length) { say("Lagu tidak ditemukan", true); return; }
+  if (error || !data || !data.length) { say("Song not found", true); return; }
   const r = data[0];
-  $("p-title").textContent = r.song_title; $("p-meta").textContent = "Untuk " + who(r) + ",";
+  $("p-title").textContent = r.song_title; $("p-meta").textContent = "To " + who(r) + ",";
   $("p-from").textContent = r.from_name ? "- " + r.from_name : ""; $("p-msg").textContent = r.message;
-  $("p-open2").firstChild.textContent = /spotify\.com/i.test(r.song_url) ? "Buka di Spotify" : "Putar lagu";
+  $("p-open2").firstChild.textContent = /spotify\.com/i.test(r.song_url) ? "Open in Spotify" : "Play song";
   $("p-open2").href = safeUrl(r.song_url);
+  const tid = (r.song_url.match(/open\.spotify\.com\/(?:intl-\w+\/)?track\/(\w+)/) || [])[1];
+  if (tid) {
+    const fr = document.createElement("iframe");
+    fr.src = "https://open.spotify.com/embed/track/" + tid; fr.title = "Spotify player"; fr.loading = "lazy";
+    fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    $("p-embed").append(fr); $("p-fake").classList.add("hidden");
+  }
   $("left").classList.add("hidden"); $("right").classList.remove("hidden");
   $("p-new").onclick = goHome;
   $("right").classList.add("sealed"); $("seal").classList.remove("hidden");
@@ -405,7 +418,7 @@ async function loadFromHash(s) {
 }
 document.querySelectorAll("input[name=s_mode]").forEach(r => r.addEventListener("change", () => {
   if (!r.checked) return;
-  const tw = r.value === "twitter"; $("sq").placeholder = tw ? "username" : "Nama panjang"; $("sh").classList.toggle("hidden", tw);
+  const tw = r.value === "twitter"; $("sq").placeholder = tw ? "username" : "Full name"; $("sh").classList.toggle("hidden", tw);
 }));
 $("sf").addEventListener("submit", async e => {
   e.preventDefault();
@@ -413,22 +426,26 @@ $("sf").addEventListener("submit", async e => {
   let req = db.from("songs").select(COLS).eq("is_public", true).order("created_at", { ascending: false }).limit(30);
   if (tw) req = req.eq("to_type", "twitter").eq("to_name", q.replace(/^@/, "").toLowerCase());
   else { req = req.eq("to_type", "name").ilike("to_name", "%" + likeEsc(q) + "%"); if (h) req = req.ilike("to_hint", "%" + likeEsc(h) + "%"); }
-  $("sres").innerHTML = '<p class="meta">Mencari</p>';
+  $("sres").innerHTML = '<p class="meta">Searching</p>';
   const { data, error } = await req;
-  $("sres").innerHTML = error ? '<p class="meta err">Gagal mencari: ' + esc(error.message) + "</p>"
-    : data.length ? data.map(card).join("") : '<p class="meta">Belum ada lagu publik untuk pencarian ini</p>';
+  $("sres").innerHTML = error ? '<p class="meta err">Search failed: ' + esc(error.message) + "</p>"
+    : data.length ? data.map(card).join("") : '<p class="meta">No songs found for this search</p>';
 });
 async function loadWall() {
-  const { data, error } = await db.from("songs").select(COLS).eq("is_public", true).order("created_at", { ascending: false }).limit(10);
-  $("wall").innerHTML = error ? '<p class="meta err">Tidak bisa memuat daftar: ' + esc(error.message) + "</p>"
-    : data.length ? data.map(card).join("") : '<p class="meta">Belum ada lagu, jadilah yang pertama</p>';
+  const { data, error } = await db.from("songs").select(COLS).eq("is_public", true).order("created_at", { ascending: false }).limit(10), w = $("wall");
+  if (error || !data.length) { w.innerHTML = error ? '<p class="meta err">Couldn’t load the list: ' + esc(error.message) + "</p>" : '<p class="meta">No songs yet, be the first</p>'; return; }
+  let list = data; while (list.length < 6) list = list.concat(data);
+  const half = list.map(card).join("");
+  w.className = "lane"; w.style.setProperty("--dur", list.length * 8 + "s");
+  w.innerHTML = '<div class="half">' + half + '</div><div class="half" aria-hidden="true">' + half + "</div>";
+  w.lastChild.inert = true;
 }
 
 window.addEventListener("hashchange", () => location.reload());
 (() => {
   const h = location.hash.slice(1);
   if (h === "inbox") { ["spread", "recent"].forEach(i => $(i).classList.add("hidden")); $("inbox").classList.remove("hidden"); $("t-inbox").setAttribute("aria-current", "page"); }
-  else { $("t-send").setAttribute("aria-current", "page"); if (h) loadFromHash(h); loadWall(); }
+  else { $("t-send").setAttribute("aria-current", "page"); if (h) { $("recent").classList.add("hidden"); loadFromHash(h); } else loadWall(); }
   syncType();
 })();
 </script>
