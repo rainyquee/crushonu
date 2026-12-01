@@ -404,8 +404,10 @@ async function pick(t) {
 /* Recipient page */
 async function previewPlay(title) {
   try {
-    const d = await jsonp("https://itunes.apple.com/search?media=music&entity=song&limit=1&country=ID&term=" + encodeURIComponent(title));
-    const url = d.results[0] && d.results[0].previewUrl; if (!url) return;
+    const t = encodeURIComponent(title); let url;
+    try { const d = await jsonp("https://itunes.apple.com/search?media=music&entity=song&limit=1&country=ID&term=" + t); url = d.results[0] && d.results[0].previewUrl; } catch (e) {}
+    if (!url) { const d = await jsonp("https://api.deezer.com/search?limit=1&output=jsonp&q=" + t); url = d.data && d.data[0] && d.data[0].preview; }
+    if (!url) return;
     const a = new Audio(url), b = $("p-play"), bar = $("p-bar"); a.preload = "none";
     b.onclick = () => a.paused ? a.play() : a.pause();
     a.onplay = () => { b.dataset.on = "1"; };
