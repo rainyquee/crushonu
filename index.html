@@ -164,6 +164,13 @@ h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
 #p-play .i2,#p-play[data-on] .i1{display:none}#p-play[data-on] .i2{display:block}
 #p-audio .bar{flex:1;height:4px;overflow:hidden;background:var(--line);border-radius:2px}
 #p-bar{display:block;width:0;height:100%;background:var(--acc)}
+#menu button{justify-content:flex-start;height:auto;padding:8px 12px;font-size:14px;font-weight:400;text-align:left;background:transparent;border:0;border-radius:8px;box-shadow:none}
+#menu button:hover,#menu button:active{background:var(--bg);box-shadow:none;transform:none}
+[data-ui=playful] #menu button:hover{background:var(--hl)}
+dialog{width:min(360px,calc(100% - 32px));padding:24px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px}
+dialog::backdrop{background:rgba(42,36,32,.5)}
+dialog p{margin:12px 0 16px}
+[data-ui=playful] dialog{border:1.5px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--ink)}
 </style>
 </head>
 <body>
@@ -186,6 +193,7 @@ h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
       <a href="https://raihanilham.pages.dev" target="_blank" rel="noopener">Sender’s profile</a>
       <a href="https://saweria.co/rainyquee" target="_blank" rel="noopener">Support me</a>
       <a href="https://secraito.pages.dev" target="_blank" rel="noopener">Secraito</a>
+      <button id="fb-open" type="button">Send feedback</button>
     </div>
   </div>
 </header>
@@ -285,6 +293,12 @@ h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
 </section>
 
 
+<dialog id="fb" aria-labelledby="fb-t">
+  <h2 id="fb-t" class="step-t">Send feedback</h2>
+  <p>Got something to say? Post a tweet and tag <b>@rainyquee</b> with the hashtag <b>#sarain</b>, and it will reach me.</p>
+  <button id="fb-close" class="pri" type="button">Got it</button>
+</dialog>
+
 <script type="module">
 const db = supabase.createClient("https://fngtdbxuwledjrtcvzcv.supabase.co", "sb_publishable_llknsW5JHPeVSSPIu8RXbg_IvmTj9xg");
 const $ = id => document.getElementById(id), f = $("f"), toast = $("toast"), steps = [...f.querySelectorAll(".step")];
@@ -311,6 +325,10 @@ $("t-inbox").onclick = () => { location.hash = "inbox"; };
 $("dots").onclick = e => { e.stopPropagation(); const h = $("menu").classList.toggle("hidden"); $("dots").setAttribute("aria-expanded", String(!h)); };
 document.addEventListener("click", () => { $("menu").classList.add("hidden"); $("dots").setAttribute("aria-expanded", "false"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("menu").classList.add("hidden"); });
+
+$("fb-open").onclick = () => $("fb").showModal();
+$("fb-close").onclick = () => $("fb").close();
+$("fb").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
 
 /* Three-step form */
 let step = 0;
