@@ -6,18 +6,13 @@
 <meta name="color-scheme" content="light">
 <title>Crush on U</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fngtdbxuwledjrtcvzcv.supabase.co" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Courier+Prime:wght@400;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Courier+Prime:wght@400;700&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@1,600;1,700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.ui=localStorage.getItem("sts-ui")==="calm"?"calm":"playful"}catch(e){document.documentElement.dataset.ui="playful"}</script>
 <style>
 /* Unslop pass: 4px scale, one warm neutral ramp, one accent, no looping motion. Technique: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 */
-:root{--w:640px;--bg:#f4f0ea;--surf:#fbf9f6;--ink:#2a2420;--ink2:#5c5249;--mut:#756a61;--line:rgba(42,36,32,.12);--acc:#a8374f;--paper:#f6efe3;--pink:#efd5da;--ease:cubic-bezier(.2,0,0,1)}
+:root{--bg:#f4f0ea;--surf:#fbf9f6;--ink:#2a2420;--ink2:#5c5249;--mut:#756a61;--line:rgba(42,36,32,.12);--acc:#a8374f;--paper:#f6efe3;--pink:#efd5da;--ease:cubic-bezier(.2,0,0,1)}
 *{box-sizing:border-box}
-body{margin:0;padding-bottom:48px;background:var(--bg);color:var(--ink);font:400 16px/24px 'DM Sans',system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px 'DM Sans',system-ui,sans-serif}
 .hidden{display:none!important}
 .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 button,.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;font-family:inherit;font-size:14px;font-weight:500;line-height:20px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;text-decoration:none;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .15s var(--ease)}
@@ -27,7 +22,7 @@ button:disabled{opacity:.5;cursor:wait}
 .pri{background:var(--acc);border-color:var(--acc);color:#fff}.pri:hover{background:#8f2e43}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-.top{display:flex;align-items:center;gap:8px;height:56px;padding:0 max(24px,calc((100% - var(--w))/2));border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px;height:56px;padding:0 max(24px,calc((100% - 640px)/2));border-bottom:1px solid var(--line)}
 .logo{flex:none;width:36px;height:36px;padding:0;border-radius:50%;overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover}
 .tabs{flex:1;display:flex;gap:4px}
 .tabs button{white-space:nowrap;height:36px;border-color:transparent;background:transparent;color:var(--ink2)}
@@ -37,7 +32,7 @@ button:disabled{opacity:.5;cursor:wait}
 #menu{position:absolute;right:0;top:44px;min-width:192px;padding:4px;display:grid;z-index:10;background:var(--surf);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(42,36,32,.08)}
 #menu a{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--ink);text-decoration:none}#menu a:hover{background:var(--bg)}
 
-.wrap{max-width:var(--w);margin:0 auto;padding:32px 24px 0}
+.wrap{max-width:640px;margin:0 auto;padding:32px 24px 0}
 h1{margin:0 0 4px;font-size:32px;line-height:40px;font-weight:600;letter-spacing:-.01em}
 .sub{margin:0 0 24px;color:var(--ink2)}
 .stitch{margin:0 0 24px;border:0;border-top:1px dashed rgba(42,36,32,.28)}
@@ -51,17 +46,19 @@ textarea{height:auto;min-height:160px;padding:12px;resize:vertical}
 input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
 input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:520px){.row{grid-template-columns:1fr}}
-.seg{display:flex;gap:16px}.seg label{display:flex;align-items:center;gap:8px;font-weight:400}
+.seg{display:flex;gap:16px}.seg label,.chk{display:flex;align-items:center;gap:8px;font-weight:400}
 .hint,.meta{font-size:14px;line-height:20px;font-weight:400;color:var(--mut)}.err{color:#a3283a}
 .results{display:grid;gap:4px}
 .res{display:flex;justify-content:flex-start;gap:12px;width:100%;height:auto;padding:8px;text-align:left;font-weight:400}
 .res img{width:40px;height:40px;border-radius:4px;object-fit:cover}.res b{display:block;font-weight:500}
 .nav,.actions{display:flex;flex-wrap:wrap;gap:8px}
+.sect{margin-top:48px}.sect h2{margin:0 0 8px;font-size:20px;line-height:28px;font-weight:600}
 .items{display:grid}
 .item{padding:12px 0;border-top:1px solid var(--line)}
 .item a{font-weight:500;color:var(--ink);text-decoration:none;transition:color .15s var(--ease)}.item a:hover{color:var(--acc)}
 .sform{display:grid;gap:16px;margin-bottom:24px}
 .tn{font-variant-numeric:tabular-nums}
+.link{width:100%}
 
 /* Moment: postcard and vinyl, recipient page only */
 .stage{padding:32px 24px 24px;background:var(--pink);border-radius:12px}
@@ -85,14 +82,14 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 @keyframes rise{from{opacity:0;transform:translateY(-16px) rotate(-3deg)}}
 @keyframes slide{from{opacity:0;transform:translateX(-48px) rotate(-12deg)}}
 .after{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.strip{display:none!important}}
-.sw{height:36px;padding:0 12px;white-space:nowrap}@media(max-width:480px){.top{gap:4px;padding:0 16px}.tabs button,.sw{padding:0 8px}.tabs button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sw{height:36px;padding:0 12px;white-space:nowrap}@media(max-width:380px){.sw{padding:0 8px}.tabs button{padding:0 8px}}
 
 .strip,.star,.flower,.px,.fake{display:none}
 .petal{position:fixed;top:-30px;z-index:50;pointer-events:none;animation:fall 3.6s linear forwards}
 @keyframes fall{to{transform:translateY(112vh) rotate(420deg)}}
 /* Playful skin: scrapbook. The Calm look is the base rules above. */
-[data-ui=playful]{--w:720px;--bg:#cfc6b4;--surf:#fffaf0;--ink:#3b2f33;--ink2:#6e5a5f;--mut:#6b5b59;--line:#d8cfba;--paper:#f5eee0;--pink:#f2b9c6;--hl:#ffb3c6;--cream:#efe8da}
+[data-ui=playful]{--bg:#cfc6b4;--surf:#fffaf0;--ink:#3b2f33;--ink2:#6e5a5f;--mut:#7a6a68;--line:#d8cfba;--paper:#f5eee0;--pink:#f2b9c6;--hl:#ffb3c6;--cream:#efe8da}
 [data-ui=playful] body{font:400 15px/1.7 'Courier Prime',monospace}
 [data-ui=playful] button,[data-ui=playful] .btn{font-family:'Courier Prime',monospace;font-weight:700;border:1.5px solid var(--ink);border-radius:2px;background:var(--surf);box-shadow:3px 3px 0 var(--ink)}
 [data-ui=playful] button:hover,[data-ui=playful] .btn:hover{background:var(--surf);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
@@ -106,7 +103,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 [data-ui=playful] #menu{border:1.5px solid var(--ink);border-radius:2px;box-shadow:3px 3px 0 var(--ink)}
 [data-ui=playful] #menu a:hover{background:var(--hl)}
 [data-ui=playful] .strip{display:block;overflow:hidden;white-space:nowrap;background:var(--ink);color:var(--hl);font-size:13px;line-height:20px;padding:2px 0}
-[data-ui=playful] .strip span{display:inline-block;padding-left:100%;will-change:transform;animation:mq 28s linear infinite}
+[data-ui=playful] .strip span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 [data-ui=playful] .wrap{position:relative;overflow:hidden;max-width:720px;margin:24px auto 0;padding:36px 32px;background:var(--cream) radial-gradient(rgba(120,90,60,.06) 1px,transparent 1px) 0 0/5px 5px;box-shadow:0 18px 40px rgba(60,40,30,.2)}
 [data-ui=playful] h1{font:italic 700 clamp(2.4rem,7vw,3.4rem)/1.1 'Playfair Display',serif;color:#f6d3dc;-webkit-text-stroke:1.3px var(--ink);letter-spacing:0}
@@ -114,9 +111,10 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 @keyframes tw{50%{transform:rotate(180deg) scale(1.2)}}
 [data-ui=playful] .stitch{border-top:3px double var(--ink)}
 [data-ui=playful] .step-t{display:inline-block;justify-self:start;padding:0 8px;background:var(--hl);font:700 1rem/1.7 'Courier Prime',monospace}
+[data-ui=playful] .sect h2{font:italic 700 1.6rem/2.2rem 'Playfair Display',serif}
 [data-ui=playful] #compose{position:relative;padding:20px 18px;background-color:rgba(255,255,255,.35);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line)}
 [data-ui=playful] #compose::before{content:"";position:absolute;top:-10px;right:22px;width:86px;height:24px;background:#d9c4a0;opacity:.85;transform:rotate(5deg)}
-[data-ui=playful] label{font-weight:700}[data-ui=playful] .seg label{font-weight:400}
+[data-ui=playful] label{font-weight:700}[data-ui=playful] .seg label,[data-ui=playful] .chk{font-weight:400}
 [data-ui=playful] input:not([type=radio]):not([type=checkbox]),[data-ui=playful] textarea{font-family:'Courier Prime',monospace;border:1.5px solid var(--ink);border-radius:2px}
 [data-ui=playful] .res{box-shadow:none;border:1px solid var(--line);font-weight:400}
 [data-ui=playful] .items{display:flex;flex-wrap:wrap;gap:12px}
@@ -129,7 +127,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-6deg)}}
 [data-ui=playful] .post{background:var(--paper) repeating-linear-gradient(transparent 0 25px,rgba(120,90,70,.15) 25px 26px);border:1px solid #cfc2a6;border-radius:0;transform:rotate(-1.2deg)}
 [data-ui=playful] .post::before{display:none}
-[data-ui=playful] .lbl{margin-bottom:12px;font:italic 600 1.5rem/2rem 'Playfair Display',serif;color:#b4566f}
+[data-ui=playful] .lbl{margin-bottom:12px;font:italic 600 1.5rem/2rem 'Playfair Display',serif;color:#d98aa0}
 [data-ui=playful] .stamp{top:12px;right:14px;width:56px;height:68px;background:#cdb6d6;border:3px dotted var(--paper);outline:1px solid #a58bb3;color:#fff;font:700 .8rem 'Playfair Display',serif;transform:rotate(4deg)}
 [data-ui=playful] .stamp::before{content:"";position:absolute;left:-30px;top:6px;width:54px;height:54px;border:2px solid rgba(80,60,100,.45);border-radius:50%}
 [data-ui=playful] .stamp .ic{display:none}[data-ui=playful] .px{display:block}
@@ -141,10 +139,10 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 [data-ui=playful] .fake .bar{position:relative;height:3px;margin:8px 0;background:#c4aaa0}.fake .bar::after{content:"";position:absolute;left:0;top:-2px;width:38%;height:7px;border-radius:4px;background:#8a6f6a}
 [data-ui=playful] .fake .ctl{display:flex;justify-content:center;gap:16px;color:#6e5a5f}
 [data-ui=playful] .track>a{margin-top:12px;background:#1ed760;color:#10201a}
-#recent{padding-top:40px;padding-bottom:0}
+#recent{padding-top:24px;padding-bottom:0}
 #recent h2{margin:0 0 12px;font-size:20px;line-height:28px;font-weight:600}
 .ticker{padding:4px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
-.lane{display:flex;width:max-content;will-change:transform;animation:lane var(--dur,48s) linear infinite}.lane:hover{animation-play-state:paused}
+.lane{display:flex;width:max-content;animation:lane var(--dur,48s) linear infinite}.lane:hover{animation-play-state:paused}
 .half{display:flex;gap:12px;padding-right:12px}
 .ticker .item{flex:none;width:240px;padding:12px 16px;background:var(--surf);border:1px solid var(--line);border-radius:12px}
 .ticker .item a,.ticker .meta{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -152,25 +150,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 @media(prefers-reduced-motion:reduce){.ticker{overflow-x:auto}}
 [data-ui=playful] #recent{padding:24px 32px 28px}
 [data-ui=playful] #recent h2{font:italic 700 1.6rem/2.2rem 'Playfair Display',serif}
-[data-ui=playful] .ticker .item{width:220px;border-radius:2px;box-shadow:2px 2px 0 rgba(0,0,0,.08)}
-[data-ui=playful] h1{position:relative;z-index:1}[data-ui=playful] .f2{left:-40px;top:-44px}
-h1,h2{text-wrap:balance}.sub,.hint{text-wrap:pretty}
-[data-ui=playful] .msg{line-height:26px}
-@media(max-width:480px){[data-ui=playful] .wrap{padding:28px 20px}[data-ui=playful] #recent{padding:20px}[data-ui=playful] .stage{margin:-28px -20px 0;padding:28px 20px 24px}}
-.ctl .ic{fill:currentColor}
-#p-embed{flex:1 0 100%}#p-embed:empty{display:none}#p-embed iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
-#p-audio{display:flex;align-items:center;gap:12px;flex:1 0 100%;margin-top:12px}
-#p-play{width:40px;height:40px;padding:0;border-radius:50%}#p-play .ic{fill:currentColor}
-#p-play .i2,#p-play[data-on] .i1{display:none}#p-play[data-on] .i2{display:block}
-#p-audio .bar{flex:1;height:4px;overflow:hidden;background:var(--line);border-radius:2px}
-#p-bar{display:block;width:0;height:100%;background:var(--acc)}
-#menu button{justify-content:flex-start;height:auto;padding:8px 12px;font-size:14px;font-weight:400;text-align:left;background:transparent;border:0;border-radius:8px;box-shadow:none}
-#menu button:hover,#menu button:active{background:var(--bg);box-shadow:none;transform:none}
-[data-ui=playful] #menu button:hover{background:var(--hl)}
-dialog{width:min(360px,calc(100% - 32px));padding:24px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:12px}
-dialog::backdrop{background:rgba(42,36,32,.5)}
-dialog p{margin:12px 0 16px}
-[data-ui=playful] dialog{border:1.5px solid var(--ink);border-radius:2px;box-shadow:4px 4px 0 var(--ink)}
+[data-ui=playful] .ticker .item{width:220px}
 </style>
 </head>
 <body>
@@ -193,11 +173,14 @@ dialog p{margin:12px 0 16px}
       <a href="https://raihanilham.pages.dev" target="_blank" rel="noopener">Sender’s profile</a>
       <a href="https://saweria.co/rainyquee" target="_blank" rel="noopener">Support me</a>
       <a href="https://secraito.pages.dev" target="_blank" rel="noopener">Secraito</a>
-      <button id="fb-open" type="button">Send feedback</button>
     </div>
   </div>
 </header>
 <div class="strip" aria-hidden="true"><span>♪ send a song to someone ✦ pick the song, write your message, send it ✦ ♪</span></div>
+<section class="wrap" id="recent">
+  <h2>Recently sent</h2>
+  <div class="ticker"><div id="wall"><p class="meta">Loading</p></div></div>
+</section>
 
 <main class="wrap" id="spread">
   <section id="left">
@@ -260,9 +243,7 @@ dialog p{margin:12px 0 16px}
         <div class="polaroid" aria-hidden="true"><div class="disc"></div></div>
         <div class="track">
           <div><b id="p-title"></b><span>Picked by the sender</span></div>
-          <div id="p-embed"></div>
-          <div id="p-audio" class="hidden"><button id="p-play" type="button" aria-label="Play or pause"><svg class="ic i1" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg><svg class="ic i2" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><div class="bar"><i id="p-bar"></i></div></div>
-          <div id="p-fake" class="fake" aria-hidden="true"><div class="bar"></div><div class="ctl"><svg class="ic" viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7z"/></svg><svg class="ic" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="ic" viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></div></div>
+          <div class="fake" aria-hidden="true"><div class="bar"></div><div class="ctl"><span>⏮</span><span>⏸</span><span>⏭</span></div></div>
           <a id="p-open2" class="btn pri" target="_blank" rel="noopener">Open in Spotify<svg class="ic"><use href="#i-out"/></svg></a>
         </div>
       </div>
@@ -270,10 +251,6 @@ dialog p{margin:12px 0 16px}
     <div class="after"><a class="btn" href="#inbox">More songs for you</a><button id="p-new" type="button">Send another song</button></div>
   </section>
 </main>
-<section class="wrap" id="recent">
-  <h2>Recently sent</h2>
-  <div class="ticker"><div id="wall"><p class="meta">Loading</p></div></div>
-</section>
 
 <section class="wrap sect hidden" id="inbox" style="margin-top:0">
   <h1>For you</h1>
@@ -289,17 +266,14 @@ dialog p{margin:12px 0 16px}
     <div><button class="pri" type="submit">Search</button></div>
   </form>
   <div id="sres" class="items" aria-live="polite"></div>
+  <p class="meta" id="sinfo"></p>
+  <div><button id="more" class="hidden" type="button">Load more</button></div>
   <p class="meta">Songs show up here when you search the recipient’s full name or Twitter username.</p>
 </section>
 
 
-<dialog id="fb" aria-labelledby="fb-t">
-  <h2 id="fb-t" class="step-t">Send feedback</h2>
-  <p>Got something to say? Post a tweet and tag <b>@rainyquee</b> with the hashtag <b>#sarain</b>, and it will reach me.</p>
-  <button id="fb-close" class="pri" type="button">Got it</button>
-</dialog>
-
-<script type="module">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
 const db = supabase.createClient("https://fngtdbxuwledjrtcvzcv.supabase.co", "sb_publishable_llknsW5JHPeVSSPIu8RXbg_IvmTj9xg");
 const $ = id => document.getElementById(id), f = $("f"), toast = $("toast"), steps = [...f.querySelectorAll(".step")];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -326,10 +300,6 @@ $("dots").onclick = e => { e.stopPropagation(); const h = $("menu").classList.to
 document.addEventListener("click", () => { $("menu").classList.add("hidden"); $("dots").setAttribute("aria-expanded", "false"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("menu").classList.add("hidden"); });
 
-$("fb-open").onclick = () => $("fb").showModal();
-$("fb-close").onclick = () => $("fb").close();
-$("fb").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
-
 /* Three-step form */
 let step = 0;
 function go(n) {
@@ -346,19 +316,17 @@ function syncType() {
   f.to_name.maxLength = tw ? 16 : 40; $("l-hint").classList.toggle("hidden", tw);
 }
 const count = () => { $("count").textContent = f.message.value.length.toLocaleString("en-US") + " / 10,000 characters"; };
-f.message.addEventListener("input", count);
+f.addEventListener("input", count);
 f.addEventListener("change", e => { if (e.target.name === "to_type") syncType(); });
 
 function petals() {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const els = [];
   for (let i = 0; i < 22; i++) {
     const p = document.createElement("i");
     p.className = "petal"; p.textContent = "\u{1F338}";
     p.style.cssText = "left:" + Math.random() * 100 + "vw;animation-delay:" + Math.random() * 1.2 + "s;font-size:" + (14 + Math.random() * 16) + "px";
-    els.push(p);
+    document.body.append(p); setTimeout(() => p.remove(), 5200);
   }
-  document.body.append(...els); setTimeout(() => els.forEach(p => p.remove()), 5200);
 }
 function showDone() {
   $("compose").classList.add("hidden"); $("done").classList.remove("hidden"); $("d-new").onclick = goHome;
@@ -420,20 +388,6 @@ async function pick(t) {
 }
 
 /* Recipient page */
-async function previewPlay(title) {
-  try {
-    const t = encodeURIComponent(title); let url;
-    try { const d = await jsonp("https://itunes.apple.com/search?media=music&entity=song&limit=1&country=ID&term=" + t); url = d.results[0] && d.results[0].previewUrl; } catch (e) {}
-    if (!url) { const d = await jsonp("https://api.deezer.com/search?limit=1&output=jsonp&q=" + t); url = d.data && d.data[0] && d.data[0].preview; }
-    if (!url) return;
-    const a = new Audio(url), b = $("p-play"), bar = $("p-bar"); a.preload = "none";
-    b.onclick = () => a.paused ? a.play() : a.pause();
-    a.onplay = () => { b.dataset.on = "1"; };
-    a.onpause = a.onended = () => { delete b.dataset.on; };
-    a.ontimeupdate = () => { bar.style.width = (a.currentTime / a.duration * 100 || 0) + "%"; };
-    $("p-fake").classList.add("hidden"); $("p-audio").classList.remove("hidden");
-  } catch (err) {}
-}
 async function loadFromHash(s) {
   const { data, error } = await db.rpc("get_song", { p_slug: s });
   if (error || !data || !data.length) { say("Song not found", true); return; }
@@ -442,13 +396,6 @@ async function loadFromHash(s) {
   $("p-from").textContent = r.from_name ? "- " + r.from_name : ""; $("p-msg").textContent = r.message;
   $("p-open2").firstChild.textContent = /spotify\.com/i.test(r.song_url) ? "Open in Spotify" : "Play song";
   $("p-open2").href = safeUrl(r.song_url);
-  const tid = (r.song_url.match(/open\.spotify\.com\/(?:intl-\w+\/)?track\/(\w+)/) || [])[1];
-  if (tid) {
-    const fr = document.createElement("iframe");
-    fr.src = "https://open.spotify.com/embed/track/" + tid; fr.title = "Spotify player"; fr.loading = "lazy";
-    fr.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    $("p-embed").append(fr); $("p-fake").classList.add("hidden");
-  } else previewPlay(r.song_title);
   $("left").classList.add("hidden"); $("right").classList.remove("hidden");
   $("p-new").onclick = goHome;
   $("right").classList.add("sealed"); $("seal").classList.remove("hidden");
@@ -458,17 +405,33 @@ document.querySelectorAll("input[name=s_mode]").forEach(r => r.addEventListener(
   if (!r.checked) return;
   const tw = r.value === "twitter"; $("sq").placeholder = tw ? "username" : "Full name"; $("sh").classList.toggle("hidden", tw);
 }));
-$("sf").addEventListener("submit", async e => {
-  e.preventDefault();
+/* Search with paging: 30 per page, "Load more" fetches the next 30 */
+const PAGE = 30; let shown = 0, mk;
+function buildSearch() {
   const tw = document.querySelector("input[name=s_mode]:checked").value === "twitter", q = $("sq").value.trim(), h = $("sh").value.trim();
-  let req = db.from("songs").select(COLS).eq("is_public", true).order("created_at", { ascending: false }).limit(30);
-  if (tw) req = req.eq("to_type", "twitter").eq("to_name", q.replace(/^@/, "").toLowerCase());
-  else { req = req.eq("to_type", "name").ilike("to_name", "%" + likeEsc(q) + "%"); if (h) req = req.ilike("to_hint", "%" + likeEsc(h) + "%"); }
-  $("sres").innerHTML = '<p class="meta">Searching</p>';
-  const { data, error } = await req;
-  $("sres").innerHTML = error ? '<p class="meta err">Search failed: ' + esc(error.message) + "</p>"
-    : data.length ? data.map(card).join("") : '<p class="meta">No songs found for this search</p>';
-});
+  return () => {
+    const r = db.from("songs").select(COLS).eq("is_public", true).order("created_at", { ascending: false }).order("slug");
+    if (tw) return r.eq("to_type", "twitter").eq("to_name", q.replace(/^@/, "").toLowerCase());
+    const n = r.eq("to_type", "name").ilike("to_name", "%" + likeEsc(q) + "%");
+    return h ? n.ilike("to_hint", "%" + likeEsc(h) + "%") : n;
+  };
+}
+async function loadPage(first) {
+  if (first) { shown = 0; $("sres").innerHTML = '<p class="meta">Searching</p>'; $("more").classList.add("hidden"); $("sinfo").textContent = ""; }
+  $("more").disabled = true;
+  const { data, error } = await mk().range(shown, shown + PAGE);
+  $("more").disabled = false;
+  if (error) { $("sres").innerHTML = '<p class="meta err">Search failed: ' + esc(error.message) + "</p>"; return; }
+  const more = data.length > PAGE, rows = data.slice(0, PAGE);
+  if (first) $("sres").innerHTML = "";
+  if (first && !rows.length) { $("sres").innerHTML = '<p class="meta">No songs found for this search</p>'; return; }
+  $("sres").insertAdjacentHTML("beforeend", rows.map(card).join(""));
+  shown += rows.length;
+  $("sinfo").textContent = "Showing " + shown + " songs" + (more ? "" : ", that’s all");
+  $("more").classList.toggle("hidden", !more);
+}
+$("sf").addEventListener("submit", e => { e.preventDefault(); mk = buildSearch(); loadPage(true); });
+$("more").onclick = () => loadPage(false);
 async function loadWall() {
   const { data, error } = await db.from("songs").select(COLS).eq("is_public", true).order("created_at", { ascending: false }).limit(10), w = $("wall");
   if (error || !data.length) { w.innerHTML = error ? '<p class="meta err">Couldn’t load the list: ' + esc(error.message) + "</p>" : '<p class="meta">No songs yet, be the first</p>'; return; }
