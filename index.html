@@ -77,6 +77,14 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
 .track{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:12px 16px;background:var(--surf);border-radius:12px}
 .track b{display:block;font-weight:500;line-height:20px}.track span{font-size:14px;color:var(--mut)}
 .reveal{display:block}
+.track .pl{flex:1 1 100%;display:flex;align-items:center;gap:12px;width:100%}
+.pl button{flex:none;width:40px;padding:0;border-radius:50%;font-size:13px}
+.pl-bar{position:relative;flex:1;height:8px;padding:8px 0;background:var(--line);background-clip:content-box;border-radius:4px;cursor:pointer;touch-action:none}
+.pl-bar i{position:absolute;left:0;top:8px;bottom:8px;width:0;border-radius:4px;background:var(--acc)}
+.pl-time{flex:none;min-width:72px;text-align:right;font-variant-numeric:tabular-nums}
+[data-ui=playful] .track .pl{margin:10px 0 0}
+[data-ui=playful] .pl button{background:var(--hl);border:1.5px solid var(--ink)}
+[data-ui=playful] .pl-bar i{background:#8a6f6a}
 .sealed:not(.opened) .reveal{display:none}
 .opened .post{animation:rise .4s var(--ease)}.opened .polaroid{animation:slide .5s .15s var(--ease) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(-16px) rotate(-3deg)}}
@@ -211,6 +219,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
             <label>Song title<input name="song_title" required maxlength="100" placeholder="Title - Artist"></label>
             <label>Spotify link<input name="song_url" type="url" required placeholder="Filled in after you pick a song"></label>
           </div>
+          <input type="hidden" name="preview_url">
         </div>
         <div class="step hidden">
           <h2 class="step-t">Your message</h2>
@@ -243,7 +252,7 @@ input[type=radio],input[type=checkbox]{accent-color:var(--acc);margin:0}
         <div class="polaroid" aria-hidden="true"><div class="disc"></div></div>
         <div class="track">
           <div><b id="p-title"></b><span>Picked by the sender</span></div>
-          <div class="fake" aria-hidden="true"><div class="bar"></div><div class="ctl"><span>⏮</span><span>⏸</span><span>⏭</span></div></div>
+          <div id="pl" class="pl hidden"><button id="pl-btn" class="pri" type="button" aria-label="Play">▶</button><div id="pl-bar" class="pl-bar" role="progressbar" aria-label="Preview progress"><i id="pl-fill"></i></div><span id="pl-time" class="pl-time">0:00 / 0:30</span></div><audio id="aud" preload="none"></audio>
           <a id="p-open2" class="btn pri" target="_blank" rel="noopener">Open in Spotify<svg class="ic"><use href="#i-out"/></svg></a>
         </div>
       </div>
@@ -343,17 +352,22 @@ f.addEventListener("submit", async e => {
   }
   const row = { slug: slug(), to_type: d.to_type, to_name: name, to_hint: tw ? null : ((d.to_hint || "").trim() || null),
     from_name: d.from_name.trim() || null, message: d.message.trim(), song_title: d.song_title.trim(), song_url: d.song_url.trim(), is_public: true };
+  if (d.preview_url) row.preview_url = d.preview_url;
   $("send").disabled = true; say("Sending");
-  const { error } = await db.from("songs").insert(row);
+  let { error } = await db.from("songs").insert(row);
+  if (error && row.preview_url && /preview_url/.test(error.message)) { delete row.preview_url; ({ error } = await db.from("songs").insert(row)); }
   $("send").disabled = false;
   if (error) { say("Couldn’t send: " + error.message, true); return; }
   showDone(row); f.reset(); syncType(); go(0); count();
 });
 
 /* Song search (iTunes), then the Spotify link (Odesli) */
+let jid = 0;
 const jsonp = url => new Promise((res, rej) => {
-  const cb = "cb" + Date.now(), el = document.createElement("script"), done = () => { delete window[cb]; el.remove(); };
-  window[cb] = d => { res(d); done(); }; el.onerror = () => { rej(); done(); };
+  const cb = "cb" + Date.now() + "_" + (++jid), el = document.createElement("script");
+  const done = () => { clearTimeout(t); delete window[cb]; el.remove(); };
+  const t = setTimeout(() => { rej(new Error("timeout")); done(); }, 8000);
+  window[cb] = d => { res(d); done(); }; el.onerror = () => { rej(new Error("error")); done(); };
   el.src = url + "&callback=" + cb; document.head.appendChild(el);
 });
 let timer, seq = 0;
@@ -375,26 +389,44 @@ async function searchSong(q) {
     }));
   } catch (err) { $("pick-status").textContent = "Search failed, enter the title and link manually"; }
 }
-async function pick(t) {
+function pick(t) {
   seq++; f.song_title.value = t.trackName + " - " + t.artistName;
-  $("results").replaceChildren(); $("q").value = ""; $("pick-status").textContent = "Looking for the Spotify link";
-  let sp = null;
-  try {
-    const j = await (await fetch("https://api.song.link/v1-alpha.1/links?userCountry=ID&url=" + encodeURIComponent(t.trackViewUrl))).json();
-    sp = j.linksByPlatform && j.linksByPlatform.spotify && j.linksByPlatform.spotify.url;
-  } catch (err) {}
-  f.song_url.value = sp || "https://open.spotify.com/search/" + encodeURIComponent(t.trackName + " " + t.artistName);
-  $("pick-status").textContent = sp ? "Found the direct Spotify link" : "No direct link found, the recipient will land on Spotify search results";
+  $("results").replaceChildren(); $("q").value = "";
+  f.song_url.value = "https://open.spotify.com/search/" + encodeURIComponent(t.trackName + " " + t.artistName);
+  f.preview_url.value = t.previewUrl || "";
+  $("pick-status").textContent = t.previewUrl ? "Song picked, 30-second preview included" : "Song picked";
 }
+f.song_title.addEventListener("input", () => { f.preview_url.value = ""; });
 
 /* Recipient page */
+const aud = $("aud"), fmt = n => Math.floor(n / 60) + ":" + String(Math.floor(n % 60)).padStart(2, "0");
+function setupPlayer(url) {
+  if (!/^https:\/\/[a-z0-9.-]+\.(mzstatic|apple)\.com\//i.test(url || "")) return;
+  const btn = $("pl-btn"), tick = () => {
+    const d = aud.duration || 30;
+    $("pl-fill").style.width = Math.min(100, aud.currentTime / d * 100) + "%";
+    $("pl-time").textContent = fmt(aud.currentTime) + " / " + fmt(d);
+  };
+  aud.src = url; $("pl").classList.remove("hidden");
+  btn.onclick = () => { if (aud.paused) aud.play().catch(() => { $("pl-time").textContent = "Can’t play"; }); else aud.pause(); };
+  aud.onplay = () => { btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Pause"); };
+  aud.onpause = () => { btn.textContent = "▶"; btn.setAttribute("aria-label", "Play"); };
+  aud.onended = () => { aud.currentTime = 0; tick(); };
+  aud.onerror = () => { $("pl-time").textContent = "Can’t play"; };
+  aud.ontimeupdate = tick; aud.onloadedmetadata = tick;
+  $("pl-bar").onclick = e => {
+    const b = e.currentTarget.getBoundingClientRect();
+    if (aud.duration) aud.currentTime = aud.duration * Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+  };
+}
 async function loadFromHash(s) {
   const { data, error } = await db.rpc("get_song", { p_slug: s });
   if (error || !data || !data.length) { say("Song not found", true); return; }
   const r = data[0];
   $("p-title").textContent = r.song_title; $("p-meta").textContent = "To " + who(r) + ",";
   $("p-from").textContent = r.from_name ? "- " + r.from_name : ""; $("p-msg").textContent = r.message;
-  $("p-open2").firstChild.textContent = /spotify\.com/i.test(r.song_url) ? "Open in Spotify" : "Play song";
+  $("p-open2").firstChild.textContent = /open\.spotify\.com\/search/i.test(r.song_url) ? "Find on Spotify" : /spotify\.com/i.test(r.song_url) ? "Open in Spotify" : "Play song";
+  setupPlayer(r.preview_url);
   $("p-open2").href = safeUrl(r.song_url);
   $("left").classList.add("hidden"); $("right").classList.remove("hidden");
   $("p-new").onclick = goHome;
